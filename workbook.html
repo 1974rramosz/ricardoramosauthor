@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The workbook — Ricardo Ramos</title>
+  <meta name="description" content="The first part of the Trans-formation workbook, free. For the parent who finished God Makes No Mistakes and wants to know what to do on Monday morning." />
+  <link rel="canonical" href="https://ricardoramosauthor.com/workbook" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <style>
+    :root { --bg:#FAFAF6; --dark:#1A1008; --terra:#8E412E; --terra-light:#B5614A; --terra-pale:#F2E8E3; --cream:#F5EFE8; --ink:#1A1008; --ink-mid:#4A3F36; --ink-soft:#7A6E64; --line:#E6CEBC; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; }
+    body { background: var(--bg); color: var(--ink); font-family: 'DM Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--terra); }
+    .top { padding: 22px 16px; max-width: 1080px; margin: 0 auto; }
+    .top a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.25rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+    main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 72px; display: grid; grid-template-columns: 1fr; gap: 40px; }
+    @media (min-width: 900px) { main { grid-template-columns: 1fr 440px; gap: 72px; padding-top: 56px; align-items: start; } .top { padding: 28px 5vw; } }
+    .label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terra); font-weight: 500; margin-bottom: 1rem; }
+    h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.15; margin-bottom: 1.5rem; }
+    h1 em { color: var(--terra); }
+    .copy p { color: var(--ink-mid); margin-bottom: 1.1rem; max-width: 560px; }
+    .copy ul { list-style: none; margin: 1.5rem 0; max-width: 560px; }
+    .copy li { padding: 0.9rem 0; border-top: 1px solid var(--line); color: var(--ink-mid); }
+    .copy li strong { color: var(--ink); font-weight: 500; display: block; }
+    .crisis { margin-top: 2rem; padding: 1rem 1.25rem; background: var(--cream); border-left: 3px solid var(--terra); font-size: 0.92rem; color: var(--ink-mid); max-width: 560px; }
+    .box { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 28px 22px; }
+    @media (min-width: 900px) { .box { padding: 36px 32px; position: sticky; top: 32px; } }
+    .group { margin-bottom: 18px; }
+    label.f { display: block; font-size: 0.82rem; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+    input[type=text], input[type=email], select { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); appearance: none; -webkit-appearance: none; }
+    select { background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%), linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%); background-position: calc(100% - 18px) 52%, calc(100% - 13px) 52%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+    input:focus, select:focus { outline: 2px solid var(--terra-light); outline-offset: 1px; border-color: transparent; }
+    .err { display: none; font-size: 0.8rem; color: #A3271F; margin-top: 5px; }
+    .err.show { display: block; }
+    .invalid { border-color: #A3271F !important; }
+    .suggest { display: none; font-size: 0.8rem; color: var(--terra); margin-top: 5px; cursor: pointer; background: none; border: 0; padding: 0; text-align: left; font-family: inherit; text-decoration: underline; }
+    .suggest.show { display: block; }
+    .check { display: flex; gap: 12px; align-items: flex-start; font-size: 0.88rem; color: var(--ink-mid); line-height: 1.55; margin-bottom: 14px; cursor: pointer; }
+    .check input { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; accent-color: var(--terra); }
+    button.go { width: 100%; font: inherit; font-weight: 500; font-size: 1rem; padding: 15px 20px; margin-top: 8px; border: 0; border-radius: 4px; background: var(--terra); color: #fff; cursor: pointer; min-height: 52px; }
+    button.go:hover { background: var(--terra-light); }
+    button.go[disabled] { opacity: 0.7; cursor: wait; }
+    .fine { font-size: 0.8rem; color: var(--ink-soft); margin-top: 12px; text-align: center; }
+    .alert { display: none; background: #FBEDEA; color: #7A1F17; font-size: 0.88rem; padding: 12px 14px; border-radius: 4px; margin-bottom: 16px; }
+    .alert.show { display: block; }
+    .success { display: none; text-align: center; padding: 12px 4px; }
+    .success.show { display: block; }
+    .tick { width: 56px; height: 56px; border-radius: 50%; background: var(--terra-pale); display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; }
+    .tick svg { width: 26px; height: 26px; stroke: var(--terra); stroke-width: 2.5; fill: none; }
+    .success h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 1.7rem; margin-bottom: 0.75rem; }
+    .success p { color: var(--ink-mid); font-size: 0.95rem; margin-bottom: 1.25rem; }
+    .success a.read { display: inline-block; background: var(--dark); color: #fff; text-decoration: none; padding: 13px 24px; border-radius: 4px; font-weight: 500; }
+    footer { border-top: 1px solid var(--line); padding: 24px 16px; text-align: center; font-size: 0.8rem; color: var(--ink-soft); }
+    footer a { color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+  <header class="top"><a href="/">Ricardo Ramos</a></header>
+
+  <main>
+    <section class="copy">
+      <p class="label">For readers of God Makes No Mistakes</p>
+      <h1>The book told you what it cost me. <em>This is for Monday morning.</em></h1>
+      <p>Before this book was a memoir, it was a manual. I'm reworking it now into the <em>Trans-formation workbook</em>, so it fits the father I became and not the one who started writing it.</p>
+      <p>The first part is ready, and it's free. Two things that have to be true in you before anything else works:</p>
+      <ul>
+        <li><strong>The frozen brain.</strong> Why the wall went up before you'd decided anything, and where the only gap for change is.</li>
+        <li><strong>Vulnerability isn't the opposite of strength.</strong> Why being the rock is the thing that keeps you stuck.</li>
+      </ul>
+      <p>Each one ends with a question to sit with. You'll get it by email in a minute, and you'll hear from me when the rest of the workbook is done.</p>
+      <div class="crisis">If your child is in danger right now, this page can wait. Spain: <a href="tel:024">024</a>. US: call or text <a href="tel:988">988</a>. Other countries: the last page of the book.</div>
+    </section>
+
+    <section class="box" aria-labelledby="form-title">
+      <div id="form-wrap">
+        <h2 id="form-title" class="label" style="margin-bottom:1.25rem">Send me part one</h2>
+        <div id="alert" class="alert" role="alert"></div>
+        <form id="wb-form" novalidate>
+          <div class="group">
+            <label class="f" for="f-name">First name</label>
+            <input type="text" id="f-name" autocomplete="given-name" required />
+            <span class="err" id="err-name">Please tell me your name.</span>
+          </div>
+          <div class="group">
+            <label class="f" for="f-email">Email</label>
+            <input type="email" id="f-email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required />
+            <span class="err" id="err-email">That email doesn't look right.</span>
+            <button type="button" class="suggest" id="suggest"></button>
+          </div>
+          <div class="group">
+            <label class="f" for="f-rel">I am</label>
+            <select id="f-rel" required>
+              <option value="">Select one</option>
+              <option>I am the father</option>
+              <option>I am the mother</option>
+              <option>I am the spouse or partner</option>
+              <option>I am a family member</option>
+              <option>I am a friend</option>
+              <option>I am the child</option>
+              <option>I am a professional or educator</option>
+            </select>
+            <span class="err" id="err-rel">Please pick one.</span>
+          </div>
+          <label class="check"><input type="checkbox" id="f-coach" /> Also tell me when Ricardo starts working with parents directly.</label>
+          <label class="check"><input type="checkbox" id="f-consent" /> <span>Send me part one and the occasional email about the workbook. I can leave with one click. <a href="/privacy.html">Privacy policy</a>.</span></label>
+          <span class="err" id="err-consent" style="margin:-6px 0 10px 32px">Please tick this so I can send it.</span>
+          <button type="submit" class="go" id="go">Send me part one</button>
+          <p class="fine">No spam. One click to leave, any time.</p>
+        </form>
+      </div>
+      <div id="success" class="success" role="status" aria-live="polite">
+        <div class="tick"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg></div>
+        <h2>It's on its way.</h2>
+        <p id="success-msg">Check your inbox. If it isn't there in a few minutes, look in spam.</p>
+        <a class="read" href="/workbook-part-one">Or start reading now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Ricardo Ramos · <a href="/privacy.html">Privacy</a> · <a href="/unsubscribe.html">Unsubscribe</a></footer>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const domains = ['gmail.com','yahoo.com','hotmail.com','outlook.com','icloud.com','live.com','protonmail.com','hotmail.es','yahoo.es'];
+    function lev(a, b) { const d = Array.from({length:a.length+1}, (_, i) => [i, ...Array(b.length).fill(0)]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = a[i-1] === b[j-1] ? d[i-1][j-1] : 1 + Math.min(d[i-1][j], d[i][j-1], d[i-1][j-1]); return d[a.length][b.length]; }
+    function typo() {
+      const v = $('f-email').value.trim(), s = $('suggest'), p = v.split('@');
+      if (p.length !== 2 || !p[1]) { s.classList.remove('show'); return; }
+      let best = null, bd = 3; domains.forEach(dm => { const x = lev(p[1].toLowerCase(), dm); if (x > 0 && x < bd) { best = dm; bd = x; } });
+      if (best) { const fix = p[0] + '@' + best; s.textContent = 'Did you mean ' + fix + '? Tap to fix.'; s.classList.add('show'); s.onclick = () => { $('f-email').value = fix; s.classList.remove('show'); }; }
+      else s.classList.remove('show');
+    }
+    $('f-email').addEventListener('blur', typo);
+
+    const rules = [
+      ['f-name', 'err-name', v => v.trim().length > 0],
+      ['f-email', 'err-email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())],
+      ['f-rel', 'err-rel', v => v !== ''],
+    ];
+    rules.forEach(([id, err]) => $(id).addEventListener('input', () => { $(id).classList.remove('invalid'); $(err).classList.remove('show'); }));
+    $('f-consent').addEventListener('change', () => $('err-consent').classList.remove('show'));
+
+    $('wb-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      let ok = true, first = null;
+      rules.forEach(([id, err, test]) => { const good = test($(id).value); $(id).classList.toggle('invalid', !good); $(err).classList.toggle('show', !good); if (!good) { ok = false; first = first || $(id); } });
+      if (!$('f-consent').checked) { $('err-consent').classList.add('show'); ok = false; first = first || $('f-consent'); }
+      if (!ok) { first.focus(); return; }
+      const btn = $('go'); btn.disabled = true; btn.textContent = 'Sending…'; $('alert').classList.remove('show');
+      const payload = { name: $('f-name').value.trim(), email: $('f-email').value.trim(), relationship: $('f-rel').value, coaching: $('f-coach').checked, source: 'workbook' };
+      try {
+        const res = await fetch('/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error();
+        const data = await res.json().catch(() => ({}));
+        $('form-wrap').style.display = 'none';
+        $('success-msg').textContent = data.emailSent === false
+          ? 'You\'re in. The email is running late, so start reading right here.'
+          : 'Part one is on its way to ' + payload.email + '. If it isn\'t there in a few minutes, look in spam.';
+        $('success').classList.add('show');
+      } catch {
+        $('alert').textContent = 'Something went wrong on my side. Try once more, or write to ricardo@ricardoramosauthor.com and I\'ll send it myself.';
+        $('alert').classList.add('show'); btn.disabled = false; btn.textContent = 'Send me part one';
+      }
+    });
+  </script>
+</body>
+</html>
